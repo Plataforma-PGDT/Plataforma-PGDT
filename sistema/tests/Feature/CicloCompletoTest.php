@@ -15,8 +15,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * Critério de conclusão da Fase 6: demanda → sub-projeto → entrega → aprovação técnica → aceite
- * → concluída, e o relatório do estudante mostra o sub-projeto com datas e carga horária.
+ * Critério de conclusão da Fase 6: demanda → subprojeto → entrega → aprovação técnica → aceite
+ * → concluída, e o relatório do estudante mostra o subprojeto com datas e carga horária.
  */
 class CicloCompletoTest extends TestCase
 {
@@ -31,7 +31,7 @@ class CicloCompletoTest extends TestCase
         $solicitacao = Solicitacao::factory()->triada()->comStatus(StatusDemanda::Priorizada)->create(['projeto_base_id' => $projeto->id]);
         $demandante = $solicitacao->demandante;
 
-        // Sub-projeto (RF09) e equipe (RF10 e RF11).
+        // Subprojeto (RF09) e equipe (RF10 e RF11).
         $this->actingAs($coordenador)->post("/demandas/{$solicitacao->id}/subprojeto", [
             'titulo' => 'Site da escola',
             'escopo' => 'Site institucional com notícias.',
@@ -75,7 +75,7 @@ class CicloCompletoTest extends TestCase
         $this->assertTrue($tipos->contains(TipoHistorico::Entrega));
         $this->assertSame(2, $tipos->filter(fn (TipoHistorico $tipo) => $tipo === TipoHistorico::Validacao)->count());
 
-        // RF15: o relatório do estudante mostra o sub-projeto com as datas e a carga horária.
+        // RF15: o relatório do estudante mostra o subprojeto com as datas e a carga horária.
         $this->actingAs($estudante)->get('/relatorios/extensionistas')
             ->assertOk()
             ->assertSeeInOrder(['Site da escola', 'Tecnologia na Escola', 'Responsável Técnico', '03/11/2026', '26/02/2027', '60 h'])
